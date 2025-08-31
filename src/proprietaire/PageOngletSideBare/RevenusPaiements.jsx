@@ -587,8 +587,6 @@ export default function Revenue({
             </div>
           </div>
 
-
-
         )}
 
 
