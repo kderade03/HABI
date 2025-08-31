@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Download, Plus, Eye, Edit, Trash2, FileText, Calendar, AlertTriangle, CheckCircle, Clock, File, Image, FileSpreadsheet } from 'lucide-react';
 
-export default function Contracts({ 
+export default function Contracts({
   setIsContractModalOpen,
   formatCurrency = (amount) => new Intl.NumberFormat('fr-FR').format(amount) + ' FCFA'
 }) {
@@ -121,15 +121,15 @@ export default function Contracts({
 
   // Filtrer les contrats
   const filteredContracts = contracts.filter(contract => {
-    const matchesSearch = 
+    const matchesSearch =
       contract.tenantName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       contract.property.toLowerCase().includes(searchTerm.toLowerCase()) ||
       contract.fileName.toLowerCase().includes(searchTerm.toLowerCase());
-    
+
     const matchesStatus = statusFilter === 'all' || contract.status === statusFilter;
     const matchesType = typeFilter === 'all' || contract.documentType === typeFilter;
     const matchesProperty = propertyFilter === 'all' || contract.propertyId.toString() === propertyFilter;
-    
+
     return matchesSearch && matchesStatus && matchesType && matchesProperty;
   });
 
@@ -150,36 +150,36 @@ export default function Contracts({
   const getStatusConfig = (status) => {
     switch (status) {
       case 'actif':
-        return { 
-          label: '✅ Actif', 
+        return {
+          label: '✅ Actif',
           className: 'bg-green-100 text-green-600',
           icon: CheckCircle,
           color: 'text-green-600'
         };
       case 'expire':
-        return { 
-          label: '❌ Expiré', 
+        return {
+          label: '❌ Expiré',
           className: 'bg-red-100 text-red-600',
           icon: AlertTriangle,
           color: 'text-red-600'
         };
       case 'en_attente':
-        return { 
-          label: '🟡 En attente', 
+        return {
+          label: '🟡 En attente',
           className: 'bg-yellow-100 text-yellow-600',
           icon: Clock,
           color: 'text-yellow-600'
         };
       case 'expire_bientot':
-        return { 
-          label: '🟠 Expire bientôt', 
+        return {
+          label: '🟠 Expire bientôt',
           className: 'bg-orange-100 text-orange-600',
           icon: AlertTriangle,
           color: 'text-orange-600'
         };
       default:
-        return { 
-          label: 'Inconnu', 
+        return {
+          label: 'Inconnu',
           className: 'bg-gray-100 text-gray-600',
           icon: AlertTriangle,
           color: 'text-gray-600'
@@ -266,8 +266,20 @@ export default function Contracts({
     return Math.ceil((end - now) / (1000 * 60 * 60 * 24));
   };
 
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setTimeout(() => setIsVisible(true), 100);
+  }, []);
+
+
   return (
-    <div className="flex-1 flex p-4 gap-4 overflow-y-auto">
+    // <div className="flex-1 flex p-4 gap-4 overflow-y-auto">
+    <div className={`
+  flex-1 flex p-4 gap-4 overflow-y-auto
+  transform transition-all duration-700 ease-out
+  ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+`}>
       <div className="flex-1">
         {/* En-tête avec titre et boutons */}
         <div className="flex justify-between items-center mb-6">
@@ -431,7 +443,7 @@ export default function Contracts({
                   const fileTypeConfig = getFileTypeIcon(contract.fileType);
                   const daysUntilExpiry = getDaysUntilExpiry(contract.endDate);
                   const isExpiringSoon = isExpiringsoon(contract.endDate);
-                  
+
                   return (
                     <tr key={contract.id} className={`border-b border-gray-100 hover:bg-gray-50 ${isExpiringSoon ? 'bg-orange-50' : ''}`}>
                       <td className="py-4 px-4">
@@ -445,7 +457,7 @@ export default function Contracts({
                           </div>
                         </div>
                       </td>
-                      
+
                       <td className="py-4 px-4">
                         <div className="font-medium text-gray-900">{contract.tenantName}</div>
                         {contract.rent && (
@@ -454,16 +466,16 @@ export default function Contracts({
                           </div>
                         )}
                       </td>
-                      
+
                       <td className="py-4 px-4 text-gray-600">{contract.property}</td>
-                      
+
                       <td className="py-4 px-4">
                         <div className={`flex items-center gap-2 ${docTypeConfig.className}`}>
                           <docTypeConfig.icon size={16} />
                           <span className="text-sm font-medium">{docTypeConfig.label}</span>
                         </div>
                       </td>
-                      
+
                       <td className="py-4 px-4">
                         <div className="text-sm">
                           <div className="text-gray-900">
@@ -481,13 +493,13 @@ export default function Contracts({
                           )}
                         </div>
                       </td>
-                      
+
                       <td className="py-4 px-4">
                         <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${statusConfig.className}`}>
                           {statusConfig.label}
                         </span>
                       </td>
-                      
+
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-1">
                           <button
@@ -497,7 +509,7 @@ export default function Contracts({
                           >
                             <Eye size={16} />
                           </button>
-                          
+
                           <button
                             onClick={() => handleContractAction('download', contract)}
                             className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
@@ -505,7 +517,7 @@ export default function Contracts({
                           >
                             <Download size={16} />
                           </button>
-                          
+
                           <button
                             onClick={() => handleContractAction('edit', contract)}
                             className="p-2 text-orange-600 hover:bg-orange-50 rounded-lg transition-colors"
@@ -513,7 +525,7 @@ export default function Contracts({
                           >
                             <Edit size={16} />
                           </button>
-                          
+
                           <button
                             onClick={() => handleContractAction('delete', contract)}
                             className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"

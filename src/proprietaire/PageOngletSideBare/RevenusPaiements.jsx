@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, Download, Plus, Eye, Edit, Trash2, Calendar, CreditCard, Smartphone, Banknote, FileText, Bell, TrendingUp, AlertTriangle, CheckCircle, Clock } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
 
-export default function Revenue({ 
+export default function Revenue({
   setIsPaymentModalOpen,
   formatCurrency = (amount) => new Intl.NumberFormat('fr-FR').format(amount) + ' FCFA'
 }) {
@@ -107,14 +107,14 @@ export default function Revenue({
 
   // Filtrer les paiements
   const filteredPayments = payments.filter(payment => {
-    const matchesSearch = 
+    const matchesSearch =
       payment.tenantName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       payment.property.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (payment.reference && payment.reference.toLowerCase().includes(searchTerm.toLowerCase()));
-    
+
     const matchesStatus = statusFilter === 'all' || payment.status === statusFilter;
     const matchesPaymentMethod = paymentMethodFilter === 'all' || payment.paymentMethod === paymentMethodFilter;
-    
+
     // Filtre par date
     let matchesDate = true;
     if (dateFilter === 'current_month') {
@@ -122,7 +122,7 @@ export default function Revenue({
     } else if (dateFilter === 'last_month') {
       matchesDate = payment.month === '2025-07';
     }
-    
+
     return matchesSearch && matchesStatus && matchesPaymentMethod && matchesDate;
   });
 
@@ -138,29 +138,29 @@ export default function Revenue({
   const getStatusConfig = (status) => {
     switch (status) {
       case 'paye':
-        return { 
-          label: '✅ Payé', 
+        return {
+          label: '✅ Payé',
           className: 'bg-green-100 text-green-600',
           icon: CheckCircle,
           color: 'text-green-600'
         };
       case 'impaye':
-        return { 
-          label: '❌ Impayé', 
+        return {
+          label: '❌ Impayé',
           className: 'bg-red-100 text-red-600',
           icon: AlertTriangle,
           color: 'text-red-600'
         };
       case 'retard':
-        return { 
-          label: '🟡 En retard', 
+        return {
+          label: '🟡 En retard',
           className: 'bg-yellow-100 text-yellow-600',
           icon: Clock,
           color: 'text-yellow-600'
         };
       default:
-        return { 
-          label: 'Inconnu', 
+        return {
+          label: 'Inconnu',
           className: 'bg-gray-100 text-gray-600',
           icon: AlertTriangle,
           color: 'text-gray-600'
@@ -221,21 +221,21 @@ export default function Revenue({
     return Math.floor((now - due) / (1000 * 60 * 60 * 24));
   };
 
-    const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
-    useEffect(() => {
-        setTimeout(() => setIsVisible(true), 100);
-    }, []);
+  useEffect(() => {
+    setTimeout(() => setIsVisible(true), 100);
+  }, []);
 
 
-    return (
-        // <div className="flex-1 flex p-4 gap-4 overflow-y-auto">
-        <div className={`
+  return (
+    // <div className="flex-1 flex p-4 gap-4 overflow-y-auto">
+    <div className={`
   flex-1 flex p-4 gap-4 overflow-y-auto
   transform transition-all duration-700 ease-out
   ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
 `}>
-    <div className="flex-1">
+      <div className="flex-1">
         {/* En-tête avec titre et boutons */}
         <div className="flex justify-between items-center mb-6">
           <div>
@@ -341,17 +341,17 @@ export default function Revenue({
                   <XAxis dataKey="month" />
                   <YAxis tickFormatter={(value) => formatCurrency(value)} />
                   <Tooltip formatter={(value) => formatCurrency(value)} />
-                  <Line 
-                    type="monotone" 
-                    dataKey="revenus" 
-                    stroke="#ef4444" 
+                  <Line
+                    type="monotone"
+                    dataKey="revenus"
+                    stroke="#ef4444"
                     strokeWidth={3}
                     name="Revenus"
                   />
-                  <Line 
-                    type="monotone" 
-                    dataKey="objectif" 
-                    stroke="#64748b" 
+                  <Line
+                    type="monotone"
+                    dataKey="objectif"
+                    stroke="#64748b"
                     strokeDasharray="5 5"
                     name="Objectif"
                   />
@@ -453,7 +453,7 @@ export default function Revenue({
                   const paymentMethodConfig = getPaymentMethodConfig(payment.paymentMethod);
                   const daysLate = calculateDaysLate(payment.dueDate);
                   const isOverdue = payment.status === 'retard' || (payment.status === 'impaye' && daysLate > 0);
-                  
+
                   return (
                     <tr key={payment.id} className={`border-b border-gray-100 hover:bg-gray-50 ${isOverdue ? 'bg-red-50' : ''}`}>
                       <td className="py-4 px-4">
@@ -462,13 +462,13 @@ export default function Revenue({
                           <div className="text-sm text-gray-500">Réf: {payment.reference}</div>
                         )}
                       </td>
-                      
+
                       <td className="py-4 px-4 text-gray-600">{payment.property}</td>
-                      
+
                       <td className="py-4 px-4">
                         <div className="font-semibold text-green-600">{formatCurrency(payment.amount)}</div>
                       </td>
-                      
+
                       <td className="py-4 px-4">
                         <div className={`font-medium ${isOverdue ? 'text-red-600' : 'text-gray-900'}`}>
                           {formatDate(payment.dueDate)}
@@ -479,15 +479,15 @@ export default function Revenue({
                           </div>
                         )}
                       </td>
-                      
+
                       <td className="py-4 px-4 text-gray-600">{formatDate(payment.paidDate)}</td>
-                      
+
                       <td className="py-4 px-4">
                         <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${statusConfig.className}`}>
                           {statusConfig.label}
                         </span>
                       </td>
-                      
+
                       <td className="py-4 px-4">
                         {payment.paymentMethod && (
                           <div className={`flex items-center gap-2 ${paymentMethodConfig.className}`}>
@@ -496,7 +496,7 @@ export default function Revenue({
                           </div>
                         )}
                       </td>
-                      
+
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-1">
                           <button
@@ -506,7 +506,7 @@ export default function Revenue({
                           >
                             <Eye size={16} />
                           </button>
-                          
+
                           <button
                             onClick={() => handlePaymentAction('edit', payment)}
                             className="p-2 text-orange-600 hover:bg-orange-50 rounded-lg transition-colors"
@@ -514,7 +514,7 @@ export default function Revenue({
                           >
                             <Edit size={16} />
                           </button>
-                          
+
                           <button
                             onClick={() => handlePaymentAction('delete', payment)}
                             className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
@@ -522,7 +522,7 @@ export default function Revenue({
                           >
                             <Trash2 size={16} />
                           </button>
-                          
+
                           {payment.status === 'paye' && (
                             <button
                               onClick={() => handlePaymentAction('receipt', payment)}
@@ -532,7 +532,7 @@ export default function Revenue({
                               <FileText size={16} />
                             </button>
                           )}
-                          
+
                           {(payment.status === 'impaye' || payment.status === 'retard') && (
                             <button
                               onClick={() => handlePaymentAction('reminder', payment)}
@@ -578,7 +578,7 @@ export default function Revenue({
               <AlertTriangle className="text-red-600" size={24} />
               <div>
                 <h3 className="font-semibold text-red-900">
-                  ⚠️ Attention: {formatCurrency(kpis.totalUnpaid)} d'impayés ce mois
+                  Attention: {formatCurrency(kpis.totalUnpaid)} d'impayés ce mois
                 </h3>
                 <p className="text-red-700 text-sm mt-1">
                   Contactez les locataires concernés pour régulariser la situation.
@@ -586,7 +586,12 @@ export default function Revenue({
               </div>
             </div>
           </div>
+
+
+
         )}
+
+
       </div>
     </div>
   );

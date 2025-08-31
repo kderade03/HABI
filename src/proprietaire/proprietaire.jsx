@@ -12,6 +12,8 @@ import Properties from "./PageOngletSideBare/MesProprietes";
 import Tenants from "./PageOngletSideBare/GestionLocataires";
 import Revenue from "./PageOngletSideBare/RevenusPaiements";
 import Contracts from "./PageOngletSideBare/ContratsDocuments";
+import EvaluationIA from "./PageOngletSideBare/EvaluationIA";
+import Prestataires from "./PageOngletSideBare/Prestataires";
 
 
 export default function ProprietaireDashboard() {
@@ -46,7 +48,9 @@ export default function ProprietaireDashboard() {
       case 'properties': return <Properties setIsModalOpen={setIsModalOpen} />;
       case 'tenants': return <Tenants setIsTenantModalOpen={setIsTenantModalOpen} />;
       case 'revenue': return <Revenue />;
-      case 'contracts': return <Contracts />;
+      case 'contracts': return <Contracts setIsContractModalOpen={setIsContractModalOpen} />;
+      case 'evaluation': return <EvaluationIA setIsÉvaluationIAModalOpen={setIsÉvaluationIAModalOpen} />;
+      case 'Prestataires': return <Prestataires setIsPrestatairesModalOpen={setIsPrestatairesModalOpen} />;
       default: return <TableaudeBord />;
     }
   };
@@ -117,7 +121,7 @@ export default function ProprietaireDashboard() {
 
   const serviceItems = [
     { id: 'evaluation', icon: '📈', label: 'Évaluation IA', premium: true },
-    { id: 'providers', icon: '🛠️', label: 'Prestataires' },
+    { id: 'Prestataires', icon: '🛠️', label: 'Prestataires' },
     { id: 'messages', icon: '💬', label: 'Messages', badge: '5' },
     { id: 'advertising', icon: '📢', label: 'Publier Annonce' },
     { id: 'marketing', icon: '🎯', label: 'Marketing IA', premium: true },
@@ -362,11 +366,11 @@ export default function ProprietaireDashboard() {
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
-                    if (item.premium) {
-                      handlePremiumClick(item.label);
-                    } else {
-                      handleNavClick(item.id);
-                    }
+                    // if (item.premium) {
+                    //   handlePremiumClick(item.label);
+                    // } else {
+                    handleNavClick(item.id);
+                    // }
                   }}
                   className="flex items-center text-sm p-2 rounded-lg mb-1 mr-2 text-gray-700 hover:text-red-500 hover:transform hover:translate-x-2 hover:shadow-sm transition-all duration-300 relative overflow-hidden group"
                 >
